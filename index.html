@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07080a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Não Cadastrados">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <title>Caçados Pelo Fim – Não Cadastrados</title>
+  <meta name="description" content="Caçados Pelo Fim – Não Cadastrados: um dia em Neo-América pelos olhos de Lina, que mora fora da muralha. Uma história interativa.">
+  <meta property="og:title" content="Caçados Pelo Fim – Não Cadastrados">
+  <meta property="og:image" content="img/cena_12.webp">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%23e2412b'/><circle cx='50' cy='50' r='14' fill='%23000'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <script>
+    // Versão que muda a cada minuto: o GitHub Pages guarda arquivos por 10 min, isto força a versão nova
+    const ASSET_V = Math.floor(Date.now() / 60000);
+    document.write('<link rel="stylesheet" href="style.css?t=' + ASSET_V + '">');
+  </script>
+</head>
+<body>
+  <div id="progress"></div>
+
+  <div id="stage">
+    <img class="layer backdrop" id="bg" alt="">
+    <img class="layer" id="imgA" alt="">
+    <img class="layer" id="imgB" alt="">
+    <canvas id="weather" aria-hidden="true"></canvas>
+    <div id="flash" aria-hidden="true"></div>
+    <div id="box" class="hidden">
+      <span id="speaker"></span>
+      <p id="text"></p>
+      <div id="choices"></div>
+      <span class="hint" id="hint"><span class="mouse-only">clique ou role para continuar ▸</span><span class="touch-only">toque para continuar ▸</span></span>
+    </div>
+  </div>
+
+  <div id="controls">
+    <button id="soundBtn" title="Som (M liga/desliga)">🔊</button>
+    <button id="notebookBtn" title="Caderno da Lina (P)">📓<span class="count" id="clueCount"></span></button>
+    <button id="backBtn" title="Voltar (←)">↩</button>
+    <button id="fsBtn" title="Tela cheia">⛶</button>
+  </div>
+
+  <button id="menuBtn" title="Menu e configurações (Esc)">☰ MENU</button>
+
+  <section id="settings" hidden>
+    <div class="sheet" role="dialog" aria-label="Menu">
+      <h2>Menu <button id="settingsClose" title="Fechar e continuar (Esc)">✕</button></h2>
+
+      <div class="opt">
+        <span>Tamanho das letras</span>
+        <div class="seg" id="fontSeg">
+          <button data-v="p">Pequeno</button><button data-v="m">Médio</button><button data-v="g">Grande</button>
+        </div>
+      </div>
+      <div class="opt">
+        <span>Opacidade da caixa de texto</span>
+        <div class="seg" id="boxSeg">
+          <button data-v="transparente">Transparente</button><button data-v="semi">Semi-transparente</button><button data-v="visivel">Visível</button>
+        </div>
+      </div>
+      <label class="opt">
+        <span>Volume da música</span>
+        <input type="range" id="setMusic" min="0" max="1" step="0.05">
+      </label>
+      <label class="opt">
+        <span>Volume dos efeitos</span>
+        <input type="range" id="setSfx" min="0" max="1" step="0.05">
+      </label>
+
+      <div class="opt touch-opt" id="fsOpt">
+        <span>Tela cheia no celular (esconde as barras do navegador e do sistema)</span>
+        <div class="seg" id="fsSeg">
+          <button data-v="on">Ligada</button><button data-v="off">Desligada</button>
+        </div>
+      </div>
+      <p class="tip" id="iosTip">📱 <strong>No iPhone</strong>, o Safari não deixa sites usarem tela cheia. Para jogar sem as barras: toque em <strong>Compartilhar</strong> <span aria-hidden="true">⬆︎</span> e depois em <strong>Adicionar à Tela de Início</strong>. Abra o jogo pelo ícone criado.</p>
+      <p class="tip" id="installTip">📲 Dica: no menu do navegador, use <strong>Adicionar à tela inicial</strong> (ou <strong>Instalar app</strong>) para abrir o jogo sempre em tela cheia, como um aplicativo.</p>
+
+      <div class="actions">
+        <button class="btn" id="resumeBtn">Continuar jogando</button>
+        <button class="btn" id="homeBtn">Voltar ao início</button>
+        <button class="btn" id="settingsDone">Fechar</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="soundPanel" hidden>
+    <strong>Som</strong>
+    <label>Música <input type="range" id="musicVol" min="0" max="1" step="0.05"></label>
+    <label>Efeitos <input type="range" id="sfxVol" min="0" max="1" step="0.05"></label>
+    <label class="check"><input type="checkbox" id="muteChk"> Silenciar tudo</label>
+  </section>
+
+  <div id="rotateHint" hidden>📱↻ Gire o celular para ver as imagens maiores <button id="rotateClose" title="Fechar">✕</button></div>
+
+  <div id="toast" role="status" aria-live="polite"><span class="icon">📓</span><div><small>Nova página no caderno</small><strong id="toastName"></strong></div></div>
+
+  <section id="notebook" hidden>
+    <div class="sheet">
+      <h2>Caderno da Lina <button id="notebookClose" title="Fechar">✕</button></h2>
+      <p class="sub" id="notebookSub"></p>
+      <ul class="clue-list" id="notebookList"></ul>
+    </div>
+  </section>
+
+  <section class="screen" id="title">
+    <div>
+      <div class="title-art" aria-label="Caçados Pelo Fim — Não Cadastrados">
+        <span class="kicker-title">Caçados Pelo Fim</span>
+        <h1 class="game-title" data-text="NÃO CADASTRADOS">NÃO<br>CADASTRADOS</h1>
+        <span class="tagline">Fora da muralha · um dia em Neo-América</span>
+      </div>
+      <button class="btn" id="startBtn">Começar</button>
+      <button class="btn" id="continueBtn" hidden>Continuar</button>
+      <button class="btn" id="titleSettings">Menu</button>
+      <div class="title-extras">
+        <button class="sound-toggle" id="titleSound"></button>
+      </div>
+      <small><span class="mouse-only">Avance com clique, roda do mouse ou qualquer tecla · volte com ← ou rolando para cima · P abre o caderno da Lina · M liga/desliga o som</span><span class="touch-only">Toque na tela para avançar · deslize para a direita para voltar · 📓 caderno da Lina · 🔊 som</span></small>
+      <nav class="explore" aria-label="Explore também">
+        <span class="explore-label">Explore também:</span>
+        <div class="explore-links"><a href="https://jonathanleandro.github.io/cacados-pelo-fim-ponto-cego/"><span>Caçados Pelo Fim</span><strong>Ponto Cego</strong></a><a href="https://jonathanleandro.github.io/cacados-pelo-fim-alexia/"><span>Caçados Pelo Fim</span><strong>Alexia</strong></a><a href="https://jonathanleandro.github.io/cacados-pelo-fim-nao-cadastrados/" aria-current="page"><span>Caçados Pelo Fim</span><strong>Não Cadastrados</strong><em>jogando agora</em></a></div>
+      </nav>
+    </div>
+  </section>
+
+  <section class="screen hidden" id="end">
+    <div>
+      <span class="kicker" id="eKicker"></span>
+      <h1 id="eHeading">Fim</h1>
+      <h2 id="eSub"></h2>
+      <p class="note" id="eNote"></p>
+      <div id="clues"></div>
+      <button class="btn" id="retryBtn" hidden>Voltar à última escolha</button>
+      <button class="btn" id="restartBtn">Jogar de novo</button>
+      <button class="btn" id="endMenuBtn">Menu</button>
+      <small id="eHint">Jogue de novo e experimente outras escolhas.</small>
+      <nav class="explore" aria-label="Explore também">
+        <span class="explore-label">Explore também:</span>
+        <div class="explore-links"><a href="https://jonathanleandro.github.io/cacados-pelo-fim-ponto-cego/"><span>Caçados Pelo Fim</span><strong>Ponto Cego</strong></a><a href="https://jonathanleandro.github.io/cacados-pelo-fim-alexia/"><span>Caçados Pelo Fim</span><strong>Alexia</strong></a><a href="https://jonathanleandro.github.io/cacados-pelo-fim-nao-cadastrados/" aria-current="page"><span>Caçados Pelo Fim</span><strong>Não Cadastrados</strong><em>jogando agora</em></a></div>
+      </nav>
+    </div>
+  </section>
+
+  <script>
+    document.write('<script src="story.js?t=' + ASSET_V + '"><\/script>');
+    document.write('<script src="sons.js?t=' + ASSET_V + '"><\/script>');
+    document.write('<script src="audio.js?t=' + ASSET_V + '"><\/script>');
+    document.write('<script src="engine.js?t=' + ASSET_V + '"><\/script>');
+  </script>
+</body>
+</html>
