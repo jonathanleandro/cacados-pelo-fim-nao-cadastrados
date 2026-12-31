@@ -1,20 +1,23 @@
 // =====================================================================
-//  ROTEIRO — Caçados Pelo Fim · Não Cadastrados
+//  ROTEIRO — Caçados Pelo Fim · Ponto Cego
+//  Gerado pelo editor do site (abra o site com ?editar para alterar).
 //
 //  Cada cena (uma imagem) tem:
-//    img:     nome do arquivo em /img (sem .webp) — "preto" é a tela escura
-//    music:   música a partir desta cena (continua até outra cena trocar; "none" = silêncio)
-//    ambient: som/clima de fundo a partir desta cena: vento, fogueira, cidade, chuva, grilos, none
-//    lines:   lista de falas { speaker, text, name?, clue?, if?, pos?, sfx?, fx? }
+//    img:     nome do arquivo em /img (sem .webp)
+//    lines:   lista de falas { speaker, text, name?, clue?, if?, pos? }
 //               speaker: chave de CHARACTERS ("" = narração)
 //               name:    nome na etiqueta só nesta fala (opcional)
-//               clue:    página do caderno desenhada quando esta fala aparece (chave de CLUES)
-//               if:      só aparece com a página/marca: "x", "!x" (sem), "a|b" (qualquer), "a&b" (as duas)
-//               sfx:     efeito sonoro ao mostrar a fala (vários separados por vírgula)
-//               fx:      efeito visual: tremor, clarao, azul, glitch, piscar, zoom, alarme, escurecer
-//    next:    próxima cena — ou desvios: [{ if: "marca", to: "cena" }, { to: "cena" }]
+//               clue:    pista revelada quando esta fala aparece (chave de CLUES)
+//               if:      só aparece com a pista/marca: "x", "!x" (sem), "a|b" (qualquer), "a&b" (as duas)
+//               pos:     "top" para a caixa no alto da tela
+//               sfx:     efeito sonoro ao mostrar a fala (ex.: "siren" ou "static,glitch")
+//    music:   música a partir desta cena (continua nas seguintes; "none" = silêncio)
+//    next:    próxima cena (depois da última fala)
 //    choices: [{ label, to, set? }] — set: marcas de decisão que a escolha liga
 //    end:     true → tela de fim
+//             endStyle:   "fim" (padrão), "gameover" ou "continua"
+//             endHeading: título grande (padrão: Fim / Game Over / Continua…)
+//             endTitle:   subtítulo · endNote: linha menor · endKicker: texto acima do título
 // =====================================================================
 
 const STORY_TITLE = "Caçados Pelo Fim";
@@ -31,7 +34,7 @@ const CHARACTERS = {
   senhor: { name: "Senhor de chapéu", color: "#d9b27c" },
 };
 
-// Páginas do caderno da Lina: desenhadas nas falas (clue), aparecem no caderno e na tela de fim
+// Pistas: descobertas nas falas (clue) e listadas no caderno e na tela de fim
 const CLUES = {
   cidade_sonhada: { name: "A cidade dos sonhos", text: "Prédios brilhantes, rios azuis e árvores verdes: a Neo-América que Lina desenhava antes de conhecê-la." },
   pulseiras: { name: "O bipe das pulseiras", text: "Na fila da muralha, cada trabalhador recebe uma pulseira para entrar. Todo bipe faz Lina franzir a testa." },
@@ -49,7 +52,7 @@ const CLUES = {
   maos_dadas: { name: "Todos juntos", text: "Na última página, Lina desenha várias pessoas de mãos dadas, sorrindo. Ela acredita pelos dois." },
 };
 
-// Marcas de decisão: ligadas pelas escolhas (set), valem nas condições (if)
+// Marcas de decisão: ligadas pelas escolhas (set), valem nas condições (if), não são pistas
 const FLAGS = {
   perguntou_muralha: "Perguntou por que moram fora da muralha",
   perguntou_noite: "Perguntou aonde Elias vai à noite",
@@ -62,7 +65,6 @@ const FLAGS = {
 };
 
 const SCENES = {
-  // ======================== A VILA ========================
   cena_1: {
     img: "cena_1",
     music: "manha",
@@ -158,7 +160,6 @@ const SCENES = {
     next: "cena_10",
   },
 
-  // ======================== A MURALHA ========================
   cena_10: {
     img: "cena_10",
     music: "muralha",
@@ -173,7 +174,7 @@ const SCENES = {
     img: "cena_11",
     lines: [
       { speaker: "", sfx: "bipe", text: "Máquinas ao longo da fila distribuem pulseiras entre os trabalhadores." },
-      { speaker: "", sfx: "bipe,bipe", clue: "pulseiras", text: "Toda vez que um dispositivo é colocado, um bipe ecoa pelo ar. Lina franze a testa sempre que ouve." },
+      { speaker: "", clue: "pulseiras", sfx: "bipe,bipe", text: "Toda vez que um dispositivo é colocado, um bipe ecoa pelo ar. Lina franze a testa sempre que ouve." },
       { speaker: "", text: "Mesmo assim, permanece em silêncio enquanto observa tudo em volta." },
     ],
     choices: [
@@ -182,7 +183,6 @@ const SCENES = {
     ],
   },
 
-  // ---- A1: por que moramos aqui fora? ----
   escolha_a1: {
     img: "escolha_a",
     lines: [
@@ -198,7 +198,6 @@ const SCENES = {
     next: "cena_12",
   },
 
-  // ---- A2: aonde você vai à noite? ----
   escolha_a2: {
     img: "escolha_a",
     lines: [
@@ -218,7 +217,6 @@ const SCENES = {
     next: "cena_12",
   },
 
-  // ======================== A CIDADE ========================
   cena_12: {
     img: "cena_12",
     music: "cidade",
@@ -254,7 +252,6 @@ const SCENES = {
     ],
   },
 
-  // ---- B1: eles odeiam a gente? ----
   escolha_b1: {
     img: "escolha_b",
     lines: [
@@ -267,7 +264,6 @@ const SCENES = {
     next: "cena_16",
   },
 
-  // ---- B2: o sussurro do agente ----
   escolha_b2: {
     img: "escolha_b",
     lines: [
@@ -317,7 +313,6 @@ const SCENES = {
     ],
   },
 
-  // ---- C1: a primeira mordida ----
   escolha_c1: {
     img: "cena_18",
     lines: [
@@ -328,7 +323,6 @@ const SCENES = {
     next: "cena_19",
   },
 
-  // ---- C2: o casal ----
   escolha_c2: {
     img: "cena_18",
     lines: [
@@ -366,7 +360,6 @@ const SCENES = {
     next: "cena_20",
   },
 
-  // ======================== A VOLTA ========================
   cena_20: {
     img: "cena_20",
     music: "tarde",
@@ -391,7 +384,6 @@ const SCENES = {
     ],
   },
 
-  // ---- D: o pão de amanhã ----
   escolha_d: {
     img: "escolha_d",
     lines: [
@@ -406,7 +398,6 @@ const SCENES = {
     next: "cena_22",
   },
 
-  // ---- D_1: o senhor de chapéu ----
   escolha_d_1: {
     img: "escolha_d_1",
     lines: [
@@ -460,7 +451,6 @@ const SCENES = {
     next: "cena_24",
   },
 
-  // ======================== A NOITE ========================
   cena_24: {
     img: "cena_24",
     music: "noite",
@@ -486,10 +476,10 @@ const SCENES = {
     img: "cena_26",
     lines: [
       { speaker: "", sfx: "pagina,lapis", text: "Ao abrir o caderno, ela desenha a cidade. Tudo o que viu durante o dia." },
-      { speaker: "", if: "fruta", sfx: "lapis", text: "Num canto, desenha um pomar enorme, cheio de maçãs. Para Elias." },
-      { speaker: "", if: "contaminada", sfx: "lapis", text: "Num canto, desenha a loja de frutas com a porta aberta e uma fila de gente de todo tipo." },
+      { speaker: "", sfx: "lapis", if: "fruta", text: "Num canto, desenha um pomar enorme, cheio de maçãs. Para Elias." },
+      { speaker: "", sfx: "lapis", if: "contaminada", text: "Num canto, desenha a loja de frutas com a porta aberta e uma fila de gente de todo tipo." },
       { speaker: "", if: "arvore", text: "No meio da avenida, uma árvore grande o suficiente para esconder uma casa inteira." },
-      { speaker: "", sfx: "pagina,lapis", clue: "maos_dadas", text: "E, na última página, desenha várias pessoas de mãos dadas. Todas sorrindo." },
+      { speaker: "", clue: "maos_dadas", sfx: "pagina,lapis", text: "E, na última página, desenha várias pessoas de mãos dadas. Todas sorrindo." },
     ],
     end: true,
     endHeading: "Fim",
