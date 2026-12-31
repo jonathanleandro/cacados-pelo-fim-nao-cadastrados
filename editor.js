@@ -270,7 +270,7 @@
   function storyJs() {
     const out = [
       "// =====================================================================",
-      "//  ROTEIRO — Caçados Pelo Fim · Ponto Cego",
+      `//  ROTEIRO — ${STORY.title} · ${STORY.subtitle}`,
       "//  Gerado pelo editor do site (abra o site com ?editar para alterar).",
       "//",
       "//  Cada cena (uma imagem) tem:",
