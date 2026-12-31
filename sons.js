@@ -15,6 +15,7 @@ const SOUND_FILES = {
     lembranca: { file: "audio/m_lembranca.mp3", label: "Piano · conversas e descobertas" },
     tarde:     { file: "audio/m_tarde.mp3",     label: "Tarde · a volta pelos campos" },
     noite:     { file: "audio/m_noite.mp3",     label: "Noite · o telhado e o caderno" },
+    esperanca: { file: "audio/m_esperanca.mp3", label: "Esperança · a última página e o fim" },
   },
   sfx: {
     pagina:   { file: "audio/s_pagina.mp3",   label: "Página do caderno" },

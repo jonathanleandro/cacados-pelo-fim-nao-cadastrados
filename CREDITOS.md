@@ -15,6 +15,7 @@ normalizado e trechos recortados.
 | m_cidade | Magic Town | controllerhead | https://opengameart.org/content/magic-town |
 | m_muralha | Contemplation | Joth | https://opengameart.org/content/contemplation-0 |
 | m_lembranca | First Light Particles | Yoiyami | https://opengameart.org/content/first-light-particles-%E2%80%93-cc0-atmospheric-pianoambient-track |
+| m_esperanca | Ending Scene (versão orquestral) | nene | https://opengameart.org/content/ending-scene |
 
 ## Efeitos e ambientes (`audio/s_*.mp3`, `audio/a_*.mp3`)
 

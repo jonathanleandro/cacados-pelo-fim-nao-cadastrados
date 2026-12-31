@@ -472,6 +472,7 @@ const SCENES = {
 
   cena_26: {
     img: "cena_26",
+    music: "esperanca",
     lines: [
       { speaker: "", sfx: "pagina,lapis", text: "Ao abrir o caderno, ela desenha a cidade. Tudo o que viu durante o dia." },
       { speaker: "", sfx: "lapis", if: "fruta", text: "Num canto, desenha um pomar enorme, cheio de maçãs. Para Elias." },
@@ -481,6 +482,6 @@ const SCENES = {
     endHeading: "Fim",
     endTitle: "Um dia em Neo-América",
     endNote: "Fim da Extensão do Capítulo 1 — Não Cadastrados",
-    endMusic: "noite",
+    endMusic: "esperanca",
   },
 };
