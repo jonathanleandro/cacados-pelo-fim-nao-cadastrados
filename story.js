@@ -111,7 +111,7 @@ const SCENES = {
     ambient: "vento",
     lines: [
       { speaker: "", fx: "zoom", text: "Ao longe, a muralha corta o céu como uma montanha." },
-      { speaker: "", text: "Linhas púrpuras percorrem a superfície, enquanto câmeras encaram a vila sem piscar." },
+      { speaker: "", text: "Linhas púrpuras percorrem a superfície, enquanto câmeras monitoram cada passo da vila." },
       { speaker: "elias", name: "Voz rouca", text: "Lina!" },
     ],
     next: "cena_6",
@@ -121,7 +121,7 @@ const SCENES = {
     img: "cena_6",
     music: "manha",
     lines: [
-      { speaker: "", sfx: "metal", text: "Um homem surge vestindo um traje de proteção, com dois contêineres de metal sobre os ombros." },
+      { speaker: "", sfx: "metal", text: "Um homem surge vestindo um traje de proteção, com um contêineres de metal nas mãos." },
     ],
     next: "cena_7",
   },
@@ -129,7 +129,7 @@ const SCENES = {
   cena_7: {
     img: "cena_7",
     lines: [
-      { speaker: "", text: "Ao remover o traje, ele revela uma barba malfeita que esconde parte das cicatrizes que sobem pelo rosto." },
+      { speaker: "", text: "Ao remover o traje, ele se revela Elias, irmã de Lina." },
       { speaker: "", text: "A menina corre até ele." },
     ],
     next: "cena_8",
@@ -138,8 +138,8 @@ const SCENES = {
   cena_8: {
     img: "cena_8",
     lines: [
-      { speaker: "lina", text: "Hoje eu posso entrar na cidade?" },
-      { speaker: "elias", text: "Só até o setor comercial. E não desgruda de mim." },
+      { speaker: "lina", text: "Hoje eu posso entrar na cidade com você?" },
+      { speaker: "elias", text: "Sim, mas prometa que não vai desgrudar de mim." },
     ],
     next: "cena_9",
   },
@@ -165,7 +165,7 @@ const SCENES = {
     music: "muralha",
     lines: [
       { speaker: "", fx: "zoom", text: "A fila diante da muralha cresce conforme o amanhecer avança." },
-      { speaker: "", text: "Várias pessoas aguardam diante dos portões, enquanto soldados observam tudo do alto das torres." },
+      { speaker: "", text: "Várias pessoas aguardam diante dos portões, enquanto as câmeras acompanham cada movimento." },
     ],
     next: "cena_11",
   },
@@ -201,7 +201,7 @@ const SCENES = {
   escolha_a2: {
     img: "escolha_a",
     lines: [
-      { speaker: "lina", text: "Aonde você vai durante a noite?" },
+      { speaker: "lina", text: "Aonde você vai todas as noites?" },
       { speaker: "elias", text: "Recolher sucata nas áreas contaminadas." },
       { speaker: "lina", text: "E por que você tem que fazer isso?" },
       { speaker: "elias", clue: "sucata", text: "É o único trabalho que restou para nós. É o que mantém a nossa liberdade." },
@@ -233,7 +233,7 @@ const SCENES = {
     lines: [
       { speaker: "", text: "Hologramas dançam entre avenidas suspensas. Trens cruzam estruturas acima das ruas, enquanto anúncios luminosos cobrem os edifícios." },
       { speaker: "", text: "As ruas são limpas. Os vidros refletem a luz. Lina gira no lugar para ver todas as telas ao mesmo tempo." },
-      { speaker: "elias", text: "Bonita, né?" },
+      { speaker: "elias", text: "Bonita, né? Pena que é recheada de segredos." },
       { speaker: "", text: "Ela balança a cabeça devagar. É mais bonita do que qualquer desenho." },
     ],
     next: "cena_14",
@@ -244,7 +244,8 @@ const SCENES = {
     music: "muralha",
     lines: [
       { speaker: "", text: "Enquanto caminham pela calçada, Lina encara os policiais que vigiam quem passa." },
-      { speaker: "", text: "Ela aperta o casaco de Elias ao passar pelos soldados armados." },
+      { speaker: "", text: "Eles começam a encarar a dupla, sem dizer uma palavra." },
+      { speaker: "", text: "Lina aperta o casaco de Elias ao passar pelos soldados armados." },
     ],
     choices: [
       { label: "Perguntar a Elias sobre os policiais", to: "escolha_b1", set: ["perguntou_policia"] },
@@ -260,6 +261,7 @@ const SCENES = {
       { speaker: "lina", text: "Medo de quê?" },
       { speaker: "", text: "Elias hesita antes de responder." },
       { speaker: "elias", clue: "medo", text: "De que a gente traga problemas para a cidade." },
+      { speaker: "elias", text: "Sendo que eles é que são o problema." },
     ],
     next: "cena_16",
   },
@@ -269,10 +271,10 @@ const SCENES = {
     lines: [
       { speaker: "", text: "Lina sustenta o olhar de um dos agentes. Ele se inclina na direção deles." },
       { speaker: "agente", clue: "nao_cadastrados", text: "Saiam logo daqui, não cadastrados." },
-      { speaker: "lina", text: "Ele está falando da gente?" },
-      { speaker: "elias", text: "Não se preocupe com eles. Só estão com medo de quem vive lá fora." },
-      { speaker: "lina", text: "Mas não é mais seguro viver lá fora?" },
-      { speaker: "elias", text: "Para nós é. Para eles, não." },
+      { speaker: "lina", text: "Elias… o que é não cadastrado?" },
+      { speaker: "elias", text: "É o nome que eles dão para quem não mora na cidade. Pessoas que vivem dos que sobrou do passado." },
+      { speaker: "lina", text: "E isso é ruim?" },
+      { speaker: "elias", text: "Para nós não. Para eles, sim." },
     ],
     next: "cena_16",
   },
@@ -281,7 +283,7 @@ const SCENES = {
     img: "cena_16",
     music: "cidade",
     lines: [
-      { speaker: "", text: "As placas indicam a entrada do setor comercial." },
+      { speaker: "", text: "As placas a frente indicam a entrada do setor comercial." },
       { speaker: "", text: "Trabalhadores trocam sucata por combustível, e peças metálicas por comida e remédios." },
       { speaker: "", sfx: "metal", text: "Lina observa Elias entrar em uma loja e deixar o contêiner metálico no balcão." },
       { speaker: "elias", text: "Agora, vamos às compras." },
@@ -303,7 +305,7 @@ const SCENES = {
     lines: [
       { speaker: "", text: "Até que encontra uma loja cheia de frutas." },
       { speaker: "lina", text: "Isso é de verdade?" },
-      { speaker: "", text: "A comerciante ri." },
+      { speaker: "", text: "O comerciante ri." },
       { speaker: "comerciante", text: "Descubra você mesma." },
       { speaker: "", text: "Lina estica a mão e pega uma maçã vermelha. É mais pesada do que ela imaginava." },
     ],
@@ -324,7 +326,7 @@ const SCENES = {
   },
 
   escolha_c2: {
-    img: "cena_18",
+    img: "preto",
     lines: [
       { speaker: "", text: "Lina se vira para mostrar a maçã a Elias. Antes que possa dar a primeira mordida, um casal entra na loja." },
       { speaker: "", text: "O homem olha para as roupas dela. Depois, para as botas sujas de barro." },
@@ -339,7 +341,7 @@ const SCENES = {
     img: "cena_19",
     music: "lembranca",
     lines: [
-      { speaker: "", fx: "zoom", text: "Mais à frente, Lina vê uma árvore. É menor do que qualquer poste da avenida." },
+      { speaker: "", fx: "zoom", text: "Ao deixar a loja, Lina vê uma árvore. É menor do que qualquer poste em volta." },
       { speaker: "lina", text: "Elias…" },
       { speaker: "", text: "A voz dela sai como um sussurro." },
       { speaker: "lina", text: "As árvores eram todas assim?" },
@@ -355,7 +357,7 @@ const SCENES = {
     img: "preto",
     music: "cidade",
     lines: [
-      { speaker: "", text: "Pelo resto do dia, a dupla entra e sai de lojas. As bolsas se esvaziam e, logo em seguida, voltam a se encher de mercadorias." },
+      { speaker: "", text: "Pelo resto do dia, a dupla entra e sai de lojas. Uma vez completamente cheias, ambos partem para fora da cidade." },
     ],
     next: "cena_20",
   },
@@ -366,7 +368,7 @@ const SCENES = {
     ambient: "chuva",
     lines: [
       { speaker: "", sfx: "trovao", text: "Na volta, pingos de chuva descem sobre a muralha." },
-      { speaker: "", sfx: "bipe", text: "Os trabalhadores atravessam os portões enquanto devolvem as pulseiras. Bipe. Bipe. Bipe." },
+      { speaker: "", sfx: "bipe", text: "Os trabalhadores atravessam os portões enquanto devolvem as pulseiras." },
     ],
     next: "cena_21",
   },
@@ -380,7 +382,7 @@ const SCENES = {
     ],
     choices: [
       { label: "Puxar o casaco de Elias e perguntar", to: "escolha_d", set: ["ouviu_elias"] },
-      { label: "Ler a palavra em voz alta, para ninguém", to: "escolha_d_1", set: ["ouviu_senhor"] },
+      { label: "Ficar em silêncio", to: "escolha_d_1", set: ["ouviu_senhor"] },
     ],
   },
 
@@ -391,9 +393,9 @@ const SCENES = {
       { speaker: "", text: "Elias demora um pouco, olhando o céu cinza." },
       { speaker: "elias", text: "Sabe quando você guarda metade do pão para comer depois? O futuro é esse “depois”." },
       { speaker: "lina", text: "Mas a mamãe diz que fazer isso deixa o pão duro e com gosto ruim." },
-      { speaker: "elias", clue: "esperanca", text: "É por isso que, junto do futuro, existe a esperança. Um dia o pão não vai mais endurecer, e o gosto vai ser sempre o mesmo. E vai ter até outros tipos de pão que você nunca viu." },
-      { speaker: "lina", text: "Então um dia todos nós vamos viver juntos, no mesmo lugar?" },
-      { speaker: "elias", text: "Sim. Basta acreditar e trabalhar para que isso aconteça." },
+      { speaker: "elias", clue: "esperanca", text: "É por isso que, junto do futuro, existe a esperança. Para que você imagine e acredite que um dia o pão não vai mais endurecer, e o gosto vai ser melhor que agora." },
+      { speaker: "lina", text: "Então um dia todos nós vamos viver juntos do povo da cidade?" },
+      { speaker: "elias", text: "Quem sabe? Se é o que você deseja, carregue a esperança de que no futuro isso aconteça." },
     ],
     next: "cena_22",
   },
@@ -401,16 +403,15 @@ const SCENES = {
   escolha_d_1: {
     img: "escolha_d_1",
     lines: [
-      { speaker: "lina", text: "Juntos… pelo futuro. Elias, o que é futuro?" },
-      { speaker: "senhor", text: "Era uma coisa que a gente gastava sem acreditar que poderia acabar um dia." },
-      { speaker: "", text: "Quem responde é um senhor que caminha ao lado deles." },
-      { speaker: "lina", text: "E acabou?" },
+      { speaker: "senhor", text: "Futuro... era uma coisa que a gente gastava sem acreditar que poderia acabar um dia." },
+      { speaker: "", text: "Quem diz é um senhor que caminha ao lado deles." },
+      { speaker: "lina", text: "Mas ainda não acabou, não é mesmo?" },
       { speaker: "senhor", text: "Quase." },
       { speaker: "", text: "Ele ajeita o chapéu." },
       { speaker: "senhor", text: "Mas o futuro é uma coisa engraçada, menina. Quando acaba para um, ele passa para outro." },
       { speaker: "lina", text: "E para onde vai o seu?" },
       { speaker: "", text: "O velho olha para ela e depois encara o céu cinza por um bom tempo." },
-      { speaker: "senhor", clue: "futuro_velho", text: "Para todos. Um pedacinho de cada vez." },
+      { speaker: "senhor", clue: "futuro_velho", text: "Para todos. Um pedacinho para cada um." },
     ],
     next: "cena_22",
   },
@@ -422,13 +423,9 @@ const SCENES = {
     lines: [
       { speaker: "", fx: "zoom", text: "Assim que deixam Neo-América para trás, Lina observa os campos cinzentos além da cidade." },
       { speaker: "", text: "À frente: terra seca, plantações apodrecidas e ossos de animais." },
-      { speaker: "lina", if: "nao_cadastrados", text: "Elias… o que é não cadastrado?" },
-      { speaker: "elias", if: "nao_cadastrados", text: "É o nome que eles dão para quem não tem pulseira. Para quem não existe nos computadores deles." },
-      { speaker: "lina", if: "contaminada", text: "A loja não estava contaminada, né?" },
-      { speaker: "elias", if: "contaminada", text: "Não. Estava cheia de gente com medo." },
-      { speaker: "lina", text: "Por que ninguém planta comida aqui fora?" },
+      { speaker: "lina", text: "Porque não tem plantas aqui fora?" },
       { speaker: "", text: "Elias suspira." },
-      { speaker: "elias", clue: "solo", text: "Porque o solo morreu. Depois da guerra, o planeta ficou estéril. Os alienígenas não pouparam esforços… mas é o próprio planeta que não nos quer mais aqui." },
+      { speaker: "elias", clue: "solo", text: "Porque o solo morreu. Depois da guerra, o planeta ficou estéril. Os alienígenas não pouparam esforços… mas antes deles, o próprio planeta já não nos queria mais aqui." },
       { speaker: "", text: "Lina permanece em silêncio." },
       { speaker: "lina", text: "Então não existe mais nenhum lugar seguro?" },
       { speaker: "elias", text: "Não como antes." },
@@ -443,9 +440,9 @@ const SCENES = {
       { speaker: "", text: "Elias olha para a muralha ao longe. As luzes púrpuras continuam brilhando acima das torres." },
       { speaker: "elias", text: "Neo-América não é segura, Lina. Não dá para confiar em quem manda nela." },
       { speaker: "lina", if: "ouviu_elias", text: "Mas e a esperança? E o futuro? Você disse que era só acreditar." },
-      { speaker: "lina", if: "ouviu_senhor", text: "Mas aquele senhor disse que o futuro passa de um para o outro. Um pedacinho de cada vez." },
-      { speaker: "elias", text: "Acho que eu não acredito mais como antes." },
-      { speaker: "", text: "Ela aperta o caderno contra o peito." },
+      { speaker: "lina", if: "ouviu_senhor", text: "Você não acredita que podemos viver todos juntos?" },
+      { speaker: "elias", text: "Acho que já não me resta mais esperança." },
+      { speaker: "", text: "Lina aperta as mão contra o peito." },
       { speaker: "lina", text: "Então deixa que eu acredito por nós dois." },
     ],
     next: "cena_24",
@@ -458,7 +455,8 @@ const SCENES = {
     lines: [
       { speaker: "", text: "As janelas das casas vibram contra o vento." },
       { speaker: "", sfx: "luzes", text: "Elias a encara no exato momento em que as luzes se acendem. Cordões de LED brilham ao longo das ruas da vila." },
-      { speaker: "elias", text: "E eu vou continuar trabalhando, para que o seu futuro chegue logo." },
+      { speaker: "elias", text: "Ele observa as casas por um instante e então se volta para Lina." },
+      { speaker: "elias", text: "Neste caso, eu fico responsável por garantir um futuro para nós dois." },
     ],
     next: "cena_25",
   },
@@ -466,7 +464,7 @@ const SCENES = {
   cena_25: {
     img: "cena_25",
     lines: [
-      { speaker: "", fx: "zoom", text: "Naquela noite, Lina sobe no telhado da casa onde mora." },
+      { speaker: "", fx: "zoom", text: "Naquela noite, Lina sobui no telhado da casa onde mora." },
       { speaker: "", text: "Dali, ela enxerga a muralha iluminada no horizonte." },
     ],
     next: "cena_26",
@@ -477,9 +475,7 @@ const SCENES = {
     lines: [
       { speaker: "", sfx: "pagina,lapis", text: "Ao abrir o caderno, ela desenha a cidade. Tudo o que viu durante o dia." },
       { speaker: "", sfx: "lapis", if: "fruta", text: "Num canto, desenha um pomar enorme, cheio de maçãs. Para Elias." },
-      { speaker: "", sfx: "lapis", if: "contaminada", text: "Num canto, desenha a loja de frutas com a porta aberta e uma fila de gente de todo tipo." },
-      { speaker: "", if: "arvore", text: "No meio da avenida, uma árvore grande o suficiente para esconder uma casa inteira." },
-      { speaker: "", clue: "maos_dadas", sfx: "pagina,lapis", text: "E, na última página, desenha várias pessoas de mãos dadas. Todas sorrindo." },
+      { speaker: "", clue: "maos_dadas", sfx: "pagina,lapis", text: "E, na página seguinte, desenha várias pessoas de mãos dadas. Todas sorrindo." },
     ],
     end: true,
     endHeading: "Fim",
